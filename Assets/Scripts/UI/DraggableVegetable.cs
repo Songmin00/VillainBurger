@@ -17,7 +17,7 @@ public class DraggableVegetable : DraggableImage
 
         if (IsDroppdeOnTarget(eventData, _target))
         {
-            _placeManager.OnDroppedBurgerPlace(_ingredientPrefab);
+            _placeManager.OnDroppedBurgerPlace(IngredientPrefab);
         }
         else if (IsDroppdeOnTarget(eventData, _targetInRaw))
         {

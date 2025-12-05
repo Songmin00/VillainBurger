@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,12 +19,26 @@ public class DraggableBun : DraggableImage
         {
             if (_target.transform.GetChild(0).childCount == 0)
             {
-                _placeManager.OnDroppedBurgerPlace(_ingredientPrefab);
+                _placeManager.OnDroppedBurgerPlace(IngredientPrefab);
             }
             else
             {
-                _placeManager.OnDroppedBurgerPlace(_topBunPrefab);
+                
+                StartCoroutine(Wait(1.5f));
+                
+                //_placeManager.Customer.CheckRecipe();
             }            
-        }        
+        }
+        
+        IEnumerator Wait(float i)
+        {
+            _placeManager.OnDroppedBurgerPlace(_topBunPrefab);
+            yield return new WaitForSeconds(i);
+            for (int j = 0; j < _placeManager.MyBurger.transform.childCount; j++)
+            {
+                Destroy(_placeManager.MyBurger.transform.GetChild(j).gameObject);
+            }
+            _placeManager.BurgerPoint = _placeManager.MyBurger.transform.position;
+        }
     }    
 }

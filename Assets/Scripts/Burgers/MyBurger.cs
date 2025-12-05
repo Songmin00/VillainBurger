@@ -7,31 +7,27 @@ public class MyBurger : MonoBehaviour
    
     public BurgerRecipe BurgerRecipe { get; set; }
 
-    private void Awake()
-    {
-        _currentStat = new IngredientStat();
-        BurgerRecipe = new BurgerRecipe();
-    }
+    
 
     public void AddIngredient(IngredientStat stat)
     {
         switch (stat.Type)
         {
             case IngredientType.Patty:
-                BurgerRecipe.Patty.Add(stat);
+                //BurgerRecipe.Patty.Add(stat);
                 _currentStat = stat;
                 break;
             case IngredientType.Sauce:
                 _currentStat = stat;
-                BurgerRecipe.Sauce.Add(stat);
+                //BurgerRecipe.Sauce.Add(stat);
                 break;
             case IngredientType.Topping:
                 _currentStat = stat;
-                BurgerRecipe.Topping.Add(stat);
+                //BurgerRecipe.Topping.Add(stat);
                 break;
             case IngredientType.Vegetable:
                 _currentStat = stat;
-                BurgerRecipe.Vegetable.Add(stat);
+                //BurgerRecipe.Vegetable.Add(stat);
                 break;
             default:
                 break;

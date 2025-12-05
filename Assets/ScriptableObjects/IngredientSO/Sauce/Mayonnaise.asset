@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mayonnaise
   m_EditorClassIdentifier: Assembly-CSharp::IngredientBase
   _type: 4
+  _subType: 17
   _name: "\uB9C8\uC694\uB124\uC988"
   _description: "\uC0DD\uAC01\uBCF4\uB2E4 \uC5F4\uB7C9\uC774 \uB192\uC2B5\uB2C8\uB2E4."
   _price: 5

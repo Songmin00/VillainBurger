@@ -4,7 +4,10 @@ using UnityEngine.UI;
 
 public class MinigameManager : MonoBehaviour
 {
+    public CameraChanger CameraChanger;
     public PlaceManager PlaceManager;
+    public UIManager UIManager;
+    public Customer Customer;
 
     [Header("패티 미니게임 필드")]
     public GameObject PattySlider;
@@ -29,9 +32,7 @@ public class MinigameManager : MonoBehaviour
     private void Start()
     {
         SetState(new IdleState(this));
-        //SetState(new PattyMinigame(this));
-        //SetState(new VegetableMinigame(this));
-        //SetState(new ToppingMinigame(this));
+        
     }
 
     private void Update()

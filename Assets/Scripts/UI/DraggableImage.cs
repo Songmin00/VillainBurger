@@ -7,24 +7,26 @@ using UnityEngine.UI;
 
 //소스, 토핑은 여기로 사용
 //패티, 채소, 빵은 각자 상속 클래스로.
-public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
     protected Transform _originalParent;
     protected CanvasGroup _canvasGroup;
     protected Vector3 _originalTransform;
     
     [SerializeField] protected PlaceManager _placeManager;
-    [SerializeField] protected GameObject _ingredientPrefab;
-    [SerializeField] protected Transform _target;    
-    
+    [SerializeField] protected GameObject IngredientPrefab;
+    [SerializeField] protected Transform _target;
+
+    public UIManager _dayUIManager;
+
     
 
     private void Awake()
     {        
         _canvasGroup = gameObject.AddComponent<CanvasGroup>();
         _originalTransform = transform.localPosition;
-        
-            _placeManager = FindFirstObjectByType<PlaceManager>();
+        _placeManager = FindFirstObjectByType<PlaceManager>();
+        _dayUIManager = FindFirstObjectByType<UIManager>();
         
         
     }
@@ -63,7 +65,7 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
         if (IsDroppdeOnTarget(eventData, _target))
         {
-            _placeManager.OnDroppedBurgerPlace(_ingredientPrefab);
+            _placeManager.OnDroppedBurgerPlace(IngredientPrefab);            
         }
     }
 
@@ -75,5 +77,20 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
             return false;
         }
         return eventData.pointerEnter.transform.IsChildOf(target.transform);
-    }   
+    }
+
+    //커서 올리면 툴팁 UI 띄우기
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        IngredientStat stat;
+        stat = IngredientPrefab.GetComponent<Ingredient>().Stat;
+        string word = $"{stat.Name} : {Player.Instance.PlayerStorage[stat.SubType]}개 남음\n{stat.Description}";
+        _dayUIManager.SetText(_dayUIManager.TooltipText, word);
+        _dayUIManager.ViewUI(_dayUIManager.TooltipUI);
+    }
+    //커서 벗어나면 툴팁 지우기
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        _dayUIManager.OffUI(_dayUIManager.TooltipUI);
+    }
 }

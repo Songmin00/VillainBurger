@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,16 +8,31 @@ public class StoreManager : MonoBehaviour
     [SerializeField] private MyBurger _myBurger;
     public List<BurgerRecipe> OrderList {  get; set; }
     public int OrderCount { get; set; } = 4;
-  
-
 
     private void Awake()
     {
         OrderList = new List<BurgerRecipe>();
+    
+        if (Player.Instance.SaveData.Day <= 4)
+        {
+            OrderCount = Player.Instance.SaveData.Day * 4;
+        }
+        else
+        {
+            OrderCount = 16;
+        }
+
+
         for (int i = 0; i < OrderCount; i++)
         {
             OrderList.Add(_menu.AllBurgers[i]);
         }
+    }
+
+    private void Start()
+    {
+        
+        
     }
 
     //제출한 버거가 어떤 종류에 해당하는지 찾아주는 매서드.
@@ -110,5 +126,10 @@ public class StoreManager : MonoBehaviour
             }                        
         }
         return true;
+    }
+
+    IEnumerator Wait()
+    {
+        yield return null;
     }
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: RawLettuce
   m_EditorClassIdentifier: Assembly-CSharp::IngredientBase
   _type: 2
+  _subType: 7
   _name: "\uC591\uC0C1\uCD94"
   _description: "\uC815\uC131\uC744 \uB2E4\uD574 \uAE30\uB978 \uC591\uC0C1\uCD94\uC785\uB2C8\uB2E4."
   _price: 9

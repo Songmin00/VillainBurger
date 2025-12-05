@@ -38,12 +38,7 @@ public class PattyMinigame : IMinigameState
             _slider.value = Mathf.PingPong(Time.time * _speed, 1f);
         }
     }
-
-    public void Exit()
-    {
-        
-    }
-
+    
     private void CheckResult()
     {
         float pos = _slider.value;
@@ -60,9 +55,15 @@ public class PattyMinigame : IMinigameState
             Debug.Log("실패");
             _manager.PlaceManager.FailPattyGame();
         }
-    }    
+    }
 
     //쓰지 않는 매서드
+
+    public void Exit()
+    {
+
+    }
+
     public void GetUpArrow(InputAction.CallbackContext ctx)
     {
         

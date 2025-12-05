@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mustard
   m_EditorClassIdentifier: Assembly-CSharp::IngredientBase
   _type: 4
+  _subType: 18
   _name: "\uBA38\uC2A4\uD0C0\uB4DC"
   _description: "\uD1A1 \uC3D8\uB294 \uACA8\uC790 \uC18C\uC2A4\uC785\uB2C8\uB2E4."
   _price: 6

@@ -5,15 +5,16 @@ public class IngredientPool
 {
     private Stack<IPoolable> _pool = new Stack<IPoolable>();
     private GameObject _prefab;
-    private int _firstInit = 2;
+    //private int _firstInit = 2;
     private Transform _parent;
     
     //생성자
     public IngredientPool(GameObject prefab, Transform parent)
     {
         _prefab = prefab;
-        Init();        
         _parent = parent;
+        //Init();        
+
     }
     
 
@@ -43,13 +44,14 @@ public class IngredientPool
 
 
     //지역함수
-    private void Init()
-    {
-        for (int i = 0; i < _firstInit; i++)
-        {
-            IPoolable newIng = Create();            
-        }
-    }
+    //private void Init()
+    //{
+    //    for (int i = 0; i < _firstInit; i++)
+    //    {
+    //        IPoolable newIng = Create();
+    //        ReturnToPool((newIng as MonoBehaviour).gameObject);
+    //    }
+    //}
 
     private IPoolable Get()
     {
@@ -62,8 +64,7 @@ public class IngredientPool
     {
         GameObject newIng =  MonoBehaviour.Instantiate(_prefab);
         IPoolable poolable = newIng.GetComponent<IPoolable>();
-        poolable.OnCreate(_parent);
-        _pool.Push(poolable);
+        poolable.OnCreate(_parent);        
         return poolable;
     }
 }

@@ -4,10 +4,13 @@ using UnityEngine.InputSystem;
 public class IdleState : IMinigameState
 {
     MinigameManager _manager;
+    
 
     public IdleState(MinigameManager manager)
     {
-        _manager = manager;        
+        _manager = manager;
+    
+        
     }
 
     public void Enter()
@@ -22,9 +25,17 @@ public class IdleState : IMinigameState
         
     }
 
+    public void GetUpArrow(InputAction.CallbackContext ctx)
+    {
+        Camera camera = Camera.main;
+        camera.transform.position = new Vector3(0, 0, -1);
+        //_manager.CameraChanger.MoveToStore();
+    }
     public void GetDownArrow(InputAction.CallbackContext ctx)
     {
-        
+        //_manager.CameraChanger.MoveToStore();
+        Camera camera = Camera.main;
+        camera.transform.position = new Vector3(0, -7, -1);
     }
 
     public void GetLeftArrow(InputAction.CallbackContext ctx)
@@ -37,15 +48,39 @@ public class IdleState : IMinigameState
         
     }
     
-    public void GetUpArrow(InputAction.CallbackContext ctx)
-    {
-        
-    }
+    
 
-    //디버깅용 최근 재료 지우기 기능
+    //레시피 띄우기: 스페이스 바 키다운
     public void GetSpace(InputAction.CallbackContext ctx)
     {
-        //MinigameManager.Destroy(_manager.BurgerPlace.transform.GetChild(_manager.BurgerPlace.transform.childCount - 1).gameObject);
+        BurgerRecipe recipe = _manager.Customer.BurgerToOrder;
+        string word = recipe.Name;
+        for (int i = 0; i < recipe.Patty.Count; i++)
+        {
+            word += ("\n" + recipe.Patty[0].Name);
+        }
+        for (int i = 0; i < recipe.Vegetable.Count; i++)
+        {
+            word += ("\n" + recipe.Vegetable[0].Name);
+        }
+        for (int i = 0; i < recipe.Topping.Count; i++)
+        {
+            word += ("\n" + recipe.Topping[0].Name);
+        }
+        for (int i = 0; i < recipe.Sauce.Count; i++)
+        {
+            word += ("\n" + recipe.Sauce[0].Name);
+        }
+        _manager.UIManager.SetText(_manager.UIManager.RecipeText, word);
+
+        if (ctx.performed)
+        {            
+            _manager.UIManager.ViewUI(_manager.UIManager.RecipeUI);
+        }
+        if (ctx.canceled)
+        {
+            _manager.UIManager.OffUI(_manager.UIManager.RecipeUI);
+        }
     }
 
     public void Update()
